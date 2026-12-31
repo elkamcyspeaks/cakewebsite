@@ -20,7 +20,15 @@ export async function GET(request: Request) {
     return Response.json({ error: "Unknown cake." }, { status: 404 });
   }
 
-  return Response.json(getReviews(productId));
+  try {
+    const summary = await getReviews(productId);
+    return Response.json(summary);
+  } catch {
+    return Response.json(
+      { error: "Reviews could not be loaded. Please try again." },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(request: Request) {
@@ -64,7 +72,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const summary = addReview({ productId, name, rating, text });
+    const summary = await addReview({ productId, name, rating, text });
     return Response.json(summary, { status: 201 });
   } catch {
     return Response.json(
