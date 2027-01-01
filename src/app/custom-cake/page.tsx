@@ -293,7 +293,7 @@ export default function CustomCakePage() {
                   id="cc-photo"
                   type="file"
                   accept="image/*"
-                  className="mt-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#ec4b67] file:px-4 file:py-2 file:text-white file:font-semibold file:cursor-pointer"
+                  className="mt-3 w-full max-w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#ec4b67] file:px-4 file:py-2 file:text-white file:font-semibold file:cursor-pointer"
                   style={{ color: MUTED }}
                 />
               </div>

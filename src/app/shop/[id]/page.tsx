@@ -22,8 +22,8 @@ export async function generateMetadata({
   const product = products.find((p) => p.id === id);
   return {
     title: product
-      ? `${product.name} | Bloom & Crumb`
-      : "Cake | Bloom & Crumb",
+      ? `${product.name} | Oh!mg Treats`
+      : "Cake | Oh!mg Treats",
   };
 }
 

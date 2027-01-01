@@ -8,10 +8,10 @@ type LogoProps = {
 };
 
 const sizes = {
-  xs: { word: 18, mark: 22, tagline: 7 },
-  sm: { word: 22, mark: 26, tagline: 7.5 },
-  md: { word: 26, mark: 32, tagline: 8.5 },
-  lg: { word: 34, mark: 40, tagline: 10 },
+  xs: { word: 18, mark: 22, tagline: 6.5 },
+  sm: { word: 22, mark: 26, tagline: 7 },
+  md: { word: 26, mark: 32, tagline: 8 },
+  lg: { word: 34, mark: 40, tagline: 9.5 },
 };
 
 export default function Logo({
@@ -30,10 +30,10 @@ export default function Logo({
   return (
     <Link
       href={href}
-      aria-label="Bloom & Crumb home"
+      aria-label="Oh!mg Treats home"
       className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}
     >
-      {/* Bloom mark */}
+      {/* Cake mark */}
       <svg
         width={s.mark}
         height={s.mark}
@@ -41,18 +41,15 @@ export default function Logo({
         aria-hidden="true"
         className="shrink-0"
       >
-        {[0, 72, 144, 216, 288].map((deg) => (
-          <ellipse
-            key={deg}
-            cx="20"
-            cy="10.5"
-            rx="6.4"
-            ry="10"
-            transform={`rotate(${deg} 20 20)`}
-            fill={petal}
-          />
-        ))}
-        <circle cx="20" cy="20" r="4.4" fill={accent} />
+        <path
+          d="M7 23h26v8.5a3.5 3.5 0 0 1-3.5 3.5h-19A3.5 3.5 0 0 1 7 31.5z"
+          fill={petal}
+        />
+        <path
+          d="M7 23c0-7.2 5.8-12 13-12s13 4.8 13 12z"
+          fill={accent}
+        />
+        <circle cx="20" cy="8.5" r="2.8" fill={accent} />
       </svg>
 
       {/* Wordmark */}
@@ -68,7 +65,7 @@ export default function Logo({
             lineHeight: 1,
           }}
         >
-          Bloom
+          Oh!
           <span
             aria-hidden="true"
             style={{
@@ -76,13 +73,14 @@ export default function Logo({
               fontWeight: 700,
               fontSize: s.word * 1.15,
               color: accent,
-              margin: "0 0.08em",
+              margin: "0 0.04em",
               lineHeight: 0.8,
             }}
           >
-            &amp;
+            mg
           </span>
-          Crumb
+          <span className="sr-only"> </span>
+          Treats
         </span>
         <span
           className="uppercase whitespace-nowrap"
@@ -91,11 +89,11 @@ export default function Logo({
             fontFamily: "var(--font-inter), system-ui, sans-serif",
             fontWeight: 600,
             fontSize: s.tagline,
-            letterSpacing: "0.36em",
+            letterSpacing: "0.28em",
             color: subColor,
           }}
         >
-          Handcrafted cakes
+          Sweetness Redefined
         </span>
       </span>
     </Link>

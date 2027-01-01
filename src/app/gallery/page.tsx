@@ -113,12 +113,12 @@ export default function GalleryPage() {
             Follow us on Instagram for daily cake inspiration.
           </p>
           <a
-            href="https://instagram.com"
+            href="https://instagram.com/ohmg_treats"
             target="_blank"
             rel="noopener noreferrer"
             className={`${primaryButton} px-7 py-3.5`}
           >
-            @bloomandcrumb
+            @ohmg_treats
           </a>
         </div>
       </div>

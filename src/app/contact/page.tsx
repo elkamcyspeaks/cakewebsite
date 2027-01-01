@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import PageHeader from "@/components/PageHeader";
+import { site } from "@/lib/site";
 import {
   ACCENT,
   ICON_BG,
@@ -15,16 +16,27 @@ import {
   primaryButton,
 } from "@/lib/ui";
 
-const contactRows = [
-  { icon: "📍", text: "123 Baker Street, London, W1U 6RS, United Kingdom" },
-  { icon: "📞", text: "+44 20 1234 5678" },
-  { icon: "✉️", text: "hello@bloomandcrumb.co.uk" },
-];
-
-const hours = [
-  { day: "Monday – Friday", time: "9:00 AM – 6:00 PM" },
-  { day: "Saturday", time: "9:00 AM – 5:00 PM" },
-  { day: "Sunday", time: "10:00 AM – 4:00 PM" },
+const contactRows: { icon: string; text: string; href?: string; external?: boolean }[] = [
+  {
+    icon: "📍",
+    text: site.address,
+  },
+  {
+    icon: "📞",
+    text: site.phoneDisplay,
+    href: site.phoneHref,
+  },
+  {
+    icon: "✉️",
+    text: site.email,
+    href: `mailto:${site.email}`,
+  },
+  {
+    icon: "📸",
+    text: `Instagram ${site.instagramHandle}`,
+    href: site.instagramUrl,
+    external: true,
+  },
 ];
 
 export default function ContactPage() {
@@ -40,7 +52,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in Touch"
-        subtitle="We'd love to hear from you. Reach out with any questions or order inquiries."
+        subtitle="We'd love to hear from you. Reach out with any questions or order enquiries."
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
@@ -52,7 +64,7 @@ export default function ContactPage() {
                 className="font-serif text-2xl font-black mb-5"
                 style={{ color: INK }}
               >
-                Visit Our Bakery
+                Contact Us
               </h2>
               <ul className="space-y-4 text-sm">
                 {contactRows.map((row) => (
@@ -64,58 +76,58 @@ export default function ContactPage() {
                     >
                       {row.icon}
                     </span>
-                    <span
-                      className="leading-relaxed pt-1.5"
-                      style={{ color: MUTED }}
-                    >
-                      {row.text}
-                    </span>
+                    {row.href ? (
+                      <a
+                        href={row.href}
+                        target={row.external ? "_blank" : undefined}
+                        rel={row.external ? "noopener noreferrer" : undefined}
+                        className="leading-relaxed pt-1.5 break-all transition-colors hover:text-[#ec4b67]"
+                        style={{ color: MUTED }}
+                      >
+                        {row.text}
+                      </a>
+                    ) : (
+                      <span
+                        className="leading-relaxed pt-1.5"
+                        style={{ color: MUTED }}
+                      >
+                        {row.text}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className={`${card} p-6 md:p-7`}>
-              <h2
-                className="font-serif text-2xl font-black mb-5"
-                style={{ color: INK }}
-              >
-                Opening Hours
-              </h2>
-              <ul className="text-sm">
-                {hours.map((row, i) => (
-                  <li
-                    key={row.day}
-                    className={`flex justify-between gap-4 py-3 ${
-                      i > 0 ? "border-t border-[#f6e4e4]" : ""
-                    }`}
-                  >
-                    <span style={{ color: MUTED }}>{row.day}</span>
-                    <span className="font-semibold" style={{ color: INK }}>
-                      {row.time}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Map placeholder */}
             <div
-              className="rounded-3xl border border-[#f6e4e4] h-48 flex items-center justify-center"
+              className={`${card} p-6 md:p-7 text-center`}
               style={{ backgroundColor: SOFT_BG }}
             >
-              <div className="text-center">
-                <span
-                  className="h-14 w-14 mx-auto rounded-full flex items-center justify-center text-2xl mb-3"
-                  style={{ backgroundColor: ICON_BG }}
-                  aria-hidden
-                >
-                  🗺️
-                </span>
-                <p className="text-sm" style={{ color: MUTED }}>
-                  Map placeholder
-                </p>
-              </div>
+              <span
+                className="h-14 w-14 mx-auto rounded-full flex items-center justify-center text-2xl mb-4"
+                style={{ backgroundColor: ICON_BG }}
+                aria-hidden
+              >
+                💬
+              </span>
+              <h2
+                className="font-serif text-xl font-black mb-2"
+                style={{ color: INK }}
+              >
+                Prefer to chat?
+              </h2>
+              <p className="text-sm leading-relaxed mb-5" style={{ color: MUTED }}>
+                Send a message on WhatsApp or call us. We reply as soon as we
+                can.
+              </p>
+              <a
+                href={site.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${primaryButton} px-6 py-3 text-sm`}
+              >
+                Message on WhatsApp
+              </a>
             </div>
           </div>
 

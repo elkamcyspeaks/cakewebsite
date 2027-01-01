@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
-import { ACCENT, MUTED, eyebrow, field } from "@/lib/ui";
+import { site } from "@/lib/site";
+import { ACCENT, MUTED, eyebrow } from "@/lib/ui";
 
 const quickLinks = [
-  { href: "/shop", label: "Shop" },
-  { href: "/custom-cake", label: "Custom Cake" },
+  { href: "/shop", label: "Shop Cakes" },
+  { href: "/custom-cake", label: "Bespoke Cake Enquiry" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Footer() {
@@ -18,15 +20,15 @@ export default function Footer() {
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
           {/* Brand */}
           <div>
             <div className="mb-4">
               <Logo size="sm" />
             </div>
             <p className="text-sm leading-relaxed" style={{ color: MUTED }}>
-              Handcrafted cakes made with love. Every celebration deserves
-              something beautiful and delicious.
+              Bespoke celebration cakes, elegant wedding cakes and luxury
+              dessert experiences. Based in Liverpool.
             </p>
           </div>
 
@@ -53,43 +55,59 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h4 className={`${eyebrow} mb-4`} style={{ color: ACCENT }}>
-              Visit Us
+              Contact Us
             </h4>
             <ul
               className="space-y-2.5 text-sm leading-relaxed"
               style={{ color: MUTED }}
             >
-              <li>123 Baker Street, London</li>
-              <li>Mon – Sat: 9am – 6pm</li>
-              <li>Sun: 10am – 4pm</li>
-              <li>hello@bloomandcrumb.co.uk</li>
-              <li>+44 20 1234 5678</li>
+              <li>{site.address}</li>
+              <li>
+                <a
+                  href={site.phoneHref}
+                  className="transition-colors hover:text-[#ec4b67]"
+                >
+                  {site.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="break-all transition-colors hover:text-[#ec4b67]"
+                >
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#ec4b67]"
+                >
+                  Instagram {site.instagramHandle}
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Newsletter */}
+          {/* Statement */}
           <div>
             <h4 className={`${eyebrow} mb-4`} style={{ color: ACCENT }}>
-              Stay Sweet
+              {site.tagline}
             </h4>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: MUTED }}>
-              Subscribe for new flavours, seasonal specials, and baking tips.
+            <p className="text-sm leading-relaxed mb-5" style={{ color: MUTED }}>
+              It&apos;s more than just cakes. It&apos;s about creativity,
+              connection, growth and making life&apos;s special moments even
+              sweeter.
             </p>
-            <form className="flex gap-2">
-              <input
-                type="email"
-                placeholder="Your email"
-                aria-label="Your email"
-                className={`${field} rounded-full px-4 py-2.5 text-sm`}
-              />
-              <button
-                type="submit"
-                className="px-5 py-2.5 rounded-full text-white text-sm font-semibold transition-opacity hover:opacity-90 shrink-0"
-                style={{ backgroundColor: ACCENT }}
-              >
-                Join
-              </button>
-            </form>
+            <Link
+              href="/custom-cake"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold transition-opacity hover:opacity-90"
+              style={{ backgroundColor: ACCENT }}
+            >
+              Order your cake <span aria-hidden>→</span>
+            </Link>
           </div>
         </div>
 
@@ -97,7 +115,10 @@ export default function Footer() {
           className="border-t border-[#f0d6d9] mt-10 pt-6 text-center text-sm"
           style={{ color: MUTED }}
         >
-          <p>&copy; 2026 Bloom &amp; Crumb. All rights reserved.</p>
+          <p>
+            &copy; 2026 {site.name}. All rights reserved. &middot;{" "}
+            {site.tagline}.
+          </p>
         </div>
       </div>
     </footer>

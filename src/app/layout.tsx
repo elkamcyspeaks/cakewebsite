@@ -23,9 +23,9 @@ const dancing = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Bloom & Crumb | Handcrafted Cakes",
+  title: "Oh!mg Treats | Sweetness Redefined",
   description:
-    "Bloom & Crumb is a home bakery crafting beautiful, delicious cakes for every celebration. Order custom cakes, celebration cakes, and sweet treats online.",
+    "Oh!mg Treats is a Liverpool cake studio by Tolu, creating bespoke celebration cakes, elegant wedding cakes and luxury dessert experiences. Order your cake online.",
 };
 
 export default function RootLayout({

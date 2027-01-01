@@ -7,8 +7,8 @@ import { useState } from "react";
 
 const navLinks = [
   { href: "/shop", label: "Shop" },
-  { href: "/custom-cake", label: "Custom Cake" },
-  { href: "/about", label: "About" },
+  { href: "/custom-cake", label: "Order Cake" },
+  { href: "/about", label: "About Us" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];
@@ -26,11 +26,18 @@ export default function Navbar() {
       }}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="relative flex items-center justify-between h-14 px-5 sm:px-8 rounded-full bg-white/65 backdrop-blur border border-white/70 shadow-[0_4px_20px_rgba(236,75,103,0.07)]">
-          {/* Logo */}
-          <Logo size="xs" className="sm:hidden" />
-          <Logo size="sm" className="hidden sm:inline-flex xl:hidden" />
-          <Logo size="md" className="hidden xl:inline-flex" />
+        <div className="relative flex items-center justify-between gap-2 h-14 px-4 sm:px-8 rounded-full bg-white/65 backdrop-blur border border-white/70 shadow-[0_4px_20px_rgba(236,75,103,0.07)]">
+          {/* Logo: one size per screen width. Wrap in a div so the
+              hidden classes always win over the logo's inline-flex. */}
+          <div className="sm:hidden">
+            <Logo size="xs" />
+          </div>
+          <div className="hidden sm:block xl:hidden">
+            <Logo size="sm" />
+          </div>
+          <div className="hidden xl:block">
+            <Logo size="md" />
+          </div>
 
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
@@ -38,7 +45,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 text-sm font-medium rounded-full transition-colors hover:bg-[#ec4b67]/10"
+                className="px-3 py-2 text-sm font-medium rounded-full transition-colors hover:bg-[#ec4b67]/10 whitespace-nowrap"
                 style={{ color: "#3a3a3a" }}
               >
                 {link.label}
@@ -47,10 +54,10 @@ export default function Navbar() {
           </nav>
 
           {/* Order now + mobile toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/cart"
-              className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold transition-colors"
+              className="relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-white text-sm font-semibold transition-colors"
               style={{ backgroundColor: "#ec4b67" }}
             >
               <svg
@@ -67,7 +74,8 @@ export default function Navbar() {
                   d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                 />
               </svg>
-              <span>Order now</span>
+              <span className="hidden sm:inline">Order now</span>
+              <span className="sm:hidden">Cart</span>
               {totalItems > 0 && (
                 <span
                   className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[11px] font-bold rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
@@ -79,9 +87,11 @@ export default function Navbar() {
             </Link>
 
             <button
+              type="button"
               className="lg:hidden p-2 rounded-full transition-colors hover:bg-[#ec4b67]/10"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

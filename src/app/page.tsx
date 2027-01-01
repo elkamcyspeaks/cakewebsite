@@ -37,7 +37,7 @@ const testimonials = [
   },
   {
     name: "James T.",
-    text: "Bloom & Crumb made our wedding cake and it was beyond perfect. The flavors, the design, the attention to detail — flawless.",
+    text: "Oh!mg Treats made our wedding cake and it was beyond perfect. The flavors, the design, the attention to detail — flawless.",
     rating: 5,
   },
   {
