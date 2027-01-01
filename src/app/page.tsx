@@ -21,12 +21,42 @@ const heroSlides = [
 ];
 
 const occasions = [
-  { name: "Birthday", emoji: "🎂", desc: "Make their day extra special" },
-  { name: "Wedding", emoji: "💍", desc: "Elegant cakes for your big day" },
-  { name: "Anniversary", emoji: "💕", desc: "Celebrate love and milestones" },
-  { name: "Corporate", emoji: "🏢", desc: "Impress your team and clients" },
-  { name: "Kids", emoji: "🎈", desc: "Fun, colorful, and delicious" },
-  { name: "Custom", emoji: "✨", desc: "Your vision, our craft" },
+  {
+    name: "Birthday",
+    emoji: "🎂",
+    desc: "Make their day extra special",
+    tint: "linear-gradient(135deg, #fff5f6 0%, #fde3e7 100%)",
+  },
+  {
+    name: "Wedding",
+    emoji: "💍",
+    desc: "Elegant cakes for your big day",
+    tint: "linear-gradient(135deg, #fdf8f5 0%, #f7e9dc 100%)",
+  },
+  {
+    name: "Anniversary",
+    emoji: "💕",
+    desc: "Celebrate love and milestones",
+    tint: "linear-gradient(135deg, #fff5f6 0%, #fbdde3 100%)",
+  },
+  {
+    name: "Corporate",
+    emoji: "🏢",
+    desc: "Impress your team and clients",
+    tint: "linear-gradient(135deg, #fdf8f5 0%, #f3e6ea 100%)",
+  },
+  {
+    name: "Kids",
+    emoji: "🎈",
+    desc: "Fun, colourful, and delicious",
+    tint: "linear-gradient(135deg, #fff8f2 0%, #fde4e6 100%)",
+  },
+  {
+    name: "Custom",
+    emoji: "✨",
+    desc: "Your vision, our craft",
+    tint: "linear-gradient(135deg, #fff5f6 0%, #f9e2ea 100%)",
+  },
 ];
 
 const testimonials = [
@@ -187,37 +217,54 @@ export default function Home() {
               Find the perfect cake for every moment worth celebrating.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {occasions.map((occ) => (
               <Link
                 key={occ.name}
                 href={`/shop?occasion=${occ.name}`}
-                className="group relative flex flex-col items-center text-center bg-white rounded-3xl px-6 py-8 md:py-10 border border-[#f6e4e4] shadow-[0_2px_18px_rgba(236,75,103,0.05)] hover:shadow-[0_12px_32px_rgba(236,75,103,0.12)] hover:-translate-y-1 transition-all duration-300"
+                className="group relative overflow-hidden flex flex-col rounded-3xl p-6 md:p-7 border border-[#f6e4e4] shadow-[0_2px_18px_rgba(236,75,103,0.05)] hover:shadow-[0_14px_36px_rgba(236,75,103,0.14)] hover:-translate-y-1 transition-all duration-300"
+                style={{ background: occ.tint }}
               >
                 <span
-                  className="h-14 w-14 md:h-16 md:w-16 rounded-full flex items-center justify-center text-2xl md:text-3xl mb-4 transition-transform duration-300 group-hover:scale-110"
-                  style={{ backgroundColor: "#fdf0f1" }}
+                  aria-hidden
+                  className="pointer-events-none absolute -right-4 -bottom-6 text-[6.5rem] md:text-[7.5rem] leading-none opacity-[0.12] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
                 >
                   {occ.emoji}
                 </span>
-                <h3
-                  className="text-base md:text-lg font-semibold"
-                  style={{ color: "#1f1f1f" }}
-                >
-                  {occ.name}
-                </h3>
-                <p
-                  className="text-xs md:text-sm mt-1.5 leading-relaxed"
-                  style={{ color: "#6b6b6b" }}
-                >
-                  {occ.desc}
-                </p>
-                <span
-                  className="mt-5 inline-flex items-center gap-1 text-sm font-semibold opacity-100 md:opacity-0 md:-translate-y-1 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-300"
-                  style={{ color: "#ec4b67" }}
-                >
-                  Shop now <span aria-hidden>→</span>
-                </span>
+                <div className="relative flex items-start justify-between mb-6">
+                  <span
+                    className="h-14 w-14 md:h-16 md:w-16 rounded-2xl flex items-center justify-center text-2xl md:text-3xl bg-white shadow-[0_4px_14px_rgba(236,75,103,0.10)] transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3"
+                  >
+                    {occ.emoji}
+                  </span>
+                  <span
+                    className="h-9 w-9 rounded-full flex items-center justify-center text-sm font-semibold bg-white/80 border border-[#f6e4e4] transition-all duration-300 group-hover:bg-[#ec4b67] group-hover:text-white group-hover:border-[#ec4b67]"
+                    style={{ color: "#ec4b67" }}
+                    aria-hidden
+                  >
+                    →
+                  </span>
+                </div>
+                <div className="relative mt-auto">
+                  <h3
+                    className="font-serif text-xl md:text-2xl font-black"
+                    style={{ color: "#1f1f1f" }}
+                  >
+                    {occ.name}
+                  </h3>
+                  <p
+                    className="text-sm mt-1.5 leading-relaxed"
+                    style={{ color: "#6b6b6b" }}
+                  >
+                    {occ.desc}
+                  </p>
+                  <span
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold transition-all duration-300 group-hover:gap-2"
+                    style={{ color: "#ec4b67" }}
+                  >
+                    Shop now <span aria-hidden>→</span>
+                  </span>
+                </div>
               </Link>
             ))}
           </div>

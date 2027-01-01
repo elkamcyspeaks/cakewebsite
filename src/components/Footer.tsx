@@ -119,6 +119,18 @@ export default function Footer() {
             &copy; 2026 {site.name}. All rights reserved. &middot;{" "}
             {site.tagline}.
           </p>
+          <p className="mt-2">
+            Designed &amp; Built by{" "}
+            <a
+              href="https://emmanuelkm.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-2 transition-colors hover:text-[#ec4b67]"
+              style={{ color: ACCENT }}
+            >
+              El Kamcy
+            </a>
+          </p>
         </div>
       </div>
     </footer>

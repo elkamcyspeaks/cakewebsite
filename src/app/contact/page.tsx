@@ -230,6 +230,40 @@ export default function ContactPage() {
             )}
           </div>
         </div>
+
+        {/* Map */}
+        <div className={`${card} mt-8 overflow-hidden`}>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-6 py-5 md:px-7">
+            <div>
+              <span className={eyebrow} style={{ color: ACCENT }}>
+                Find us
+              </span>
+              <h2
+                className="font-serif text-2xl font-black mt-1"
+                style={{ color: INK }}
+              >
+                Based in {site.address}
+              </h2>
+            </div>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:opacity-80 shrink-0"
+              style={{ color: ACCENT }}
+            >
+              Open in Google Maps <span aria-hidden>→</span>
+            </a>
+          </div>
+          <iframe
+            title={`Map of ${site.address}`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`}
+            className="w-full h-[300px] md:h-[380px] border-0 block"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
       </div>
     </>
   );
