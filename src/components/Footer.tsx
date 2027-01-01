@@ -11,13 +11,6 @@ const quickLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-const serviceLinks = [
-  { href: "/wedding-cakes", label: "Wedding Cakes" },
-  { href: "/dessert-catering", label: "Dessert Catering" },
-  { href: "/classes-courses", label: "Classes & Courses" },
-  { href: "/custom-cake", label: "Custom Cake Request" },
-];
-
 const helpLinks = [
   { href: "/faqs", label: "FAQs" },
   { href: "/allergy-notice", label: "Allergy Notice" },
@@ -63,7 +56,7 @@ export default function Footer() {
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="sm:col-span-2">
             <div className="mb-4">
@@ -88,7 +81,6 @@ export default function Footer() {
           </div>
 
           <FooterLinks heading="Explore" links={quickLinks} />
-          <FooterLinks heading="Services" links={serviceLinks} />
           <FooterLinks heading="Help" links={helpLinks} />
 
           {/* Contact */}
@@ -145,7 +137,7 @@ export default function Footer() {
               href="https://emmanuelkm.netlify.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline underline-offset-2 transition-colors hover:text-[#ec4b67]"
+              className="underline underline-offset-2 transition-colors hover:text-[#ec4b67]"
               style={{ color: ACCENT }}
             >
               El Kamcy

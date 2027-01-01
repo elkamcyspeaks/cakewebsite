@@ -13,6 +13,43 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+const serviceLinks = [
+  {
+    href: "/wedding-cakes",
+    label: "Wedding Cakes",
+    desc: "Elegant tiered cakes for your big day",
+  },
+  {
+    href: "/dessert-catering",
+    label: "Dessert Catering",
+    desc: "Dessert tables for events and parties",
+  },
+  {
+    href: "/classes-courses",
+    label: "Classes & Courses",
+    desc: "Learn cake decorating with Tolu",
+  },
+];
+
+const linkClass =
+  "px-3 py-2 text-sm font-medium rounded-full transition-colors hover:bg-[#ec4b67]/10 whitespace-nowrap";
+
+function Chevron({ open }: { open?: boolean }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2.5}
+      aria-hidden
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const { totalItems } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -40,12 +77,57 @@ export default function Navbar() {
           </div>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
-            {navLinks.map((link) => (
+          <nav className="hidden lg:flex items-center gap-0.5 absolute left-1/2 -translate-x-1/2">
+            <Link
+              href={navLinks[0].href}
+              className={linkClass}
+              style={{ color: "#3a3a3a" }}
+            >
+              {navLinks[0].label}
+            </Link>
+
+            {/* Services dropdown */}
+            <div className="relative group">
+              <button
+                type="button"
+                className={`${linkClass} inline-flex items-center gap-1`}
+                style={{ color: "#3a3a3a" }}
+                aria-haspopup="true"
+              >
+                Services
+                <Chevron />
+              </button>
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-72 invisible opacity-0 translate-y-1 transition duration-150 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0">
+                <div className="rounded-3xl bg-white border border-[#f6e4e4] shadow-[0_10px_30px_rgba(236,75,103,0.12)] p-2">
+                  {serviceLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="block px-4 py-2.5 rounded-2xl transition-colors hover:bg-[#fdf0f1]"
+                    >
+                      <span
+                        className="block text-sm font-semibold"
+                        style={{ color: "#1f1f1f" }}
+                      >
+                        {link.label}
+                      </span>
+                      <span
+                        className="block text-xs mt-0.5"
+                        style={{ color: "#6b6b6b" }}
+                      >
+                        {link.desc}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {navLinks.slice(1).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 text-sm font-medium rounded-full transition-colors hover:bg-[#ec4b67]/10 whitespace-nowrap"
+                className={linkClass}
                 style={{ color: "#3a3a3a" }}
               >
                 {link.label}
@@ -123,7 +205,36 @@ export default function Navbar() {
         {/* Mobile nav */}
         {mobileOpen && (
           <nav className="lg:hidden mt-3 p-3 flex flex-col rounded-3xl bg-white/90 backdrop-blur border border-white/70 shadow-[0_4px_20px_rgba(236,75,103,0.07)]">
-            {navLinks.map((link) => (
+            <Link
+              href={navLinks[0].href}
+              onClick={() => setMobileOpen(false)}
+              className="px-4 py-3 text-sm font-medium rounded-full transition-colors hover:bg-[#ec4b67]/10"
+              style={{ color: "#3a3a3a" }}
+            >
+              {navLinks[0].label}
+            </Link>
+
+            <span
+              className="px-4 pt-2 pb-1 text-xs font-semibold tracking-[0.2em] uppercase"
+              style={{ color: "#ec4b67" }}
+            >
+              Services
+            </span>
+            <div className="space-y-0.5 mb-1">
+              {serviceLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block px-4 py-2.5 text-sm font-medium rounded-full transition-colors hover:bg-[#ec4b67]/10"
+                  style={{ color: "#3a3a3a" }}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            {navLinks.slice(1).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
