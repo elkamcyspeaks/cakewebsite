@@ -4,7 +4,7 @@ export default function PageHeader({
   eyebrow: kicker,
   title,
   subtitle,
-  image = "/cakes/hero-cake-3.jpg",
+  image = "/cakes/yellow-two-tier.jpg",
 }: {
   eyebrow: string;
   title: string;

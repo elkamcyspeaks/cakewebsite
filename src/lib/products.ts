@@ -180,7 +180,7 @@ export const categories = [
 const cakePhotos = [
   "/cakes/hero-cake-1.jpg",
   "/cakes/hero-cake-2.jpg",
-  "/cakes/hero-cake-3.jpg",
+  "/cakes/yellow-two-tier.jpg",
 ];
 
 export function productImage(product: Product): string {

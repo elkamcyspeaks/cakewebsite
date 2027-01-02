@@ -16,7 +16,7 @@ const heroSlides = [
   },
   {
     src: "/cakes/hero-cake-3.jpg",
-    alt: "A yellow two-tier cake with colourful sugar flowers",
+    alt: "A pink satin drape cake with orange flowers on a dark background",
   },
 ];
 
@@ -93,21 +93,14 @@ export default function Home() {
           <div
             className="absolute inset-0"
             style={{
-              maskImage: "linear-gradient(to right, transparent 0%, black 42%)",
+              maskImage:
+                "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.04) 4%, rgba(0,0,0,0.16) 8%, rgba(0,0,0,0.38) 12%, rgba(0,0,0,0.62) 16%, rgba(0,0,0,0.84) 20%, rgba(0,0,0,0.97) 23%, #000 24%)",
               WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, black 42%)",
+                "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.04) 4%, rgba(0,0,0,0.16) 8%, rgba(0,0,0,0.38) 12%, rgba(0,0,0,0.62) 16%, rgba(0,0,0,0.84) 20%, rgba(0,0,0,0.97) 23%, #000 24%)",
             }}
           >
             <HeroSlider slides={heroSlides} className="w-full h-full" />
           </div>
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 w-[38%]"
-            style={{
-              background:
-                "linear-gradient(to right, #fbe7e8 0%, rgba(251,231,232,0.75) 45%, rgba(251,231,232,0) 100%)",
-            }}
-          />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-36 relative w-full">

@@ -143,7 +143,7 @@ export default function AboutPage() {
               style={{ borderColor: CARD_BORDER }}
             >
               <img
-                src="/cakes/hero-cake-3.jpg"
+                src="/cakes/yellow-two-tier.jpg"
                 alt="A yellow two-tier cake with colourful sugar flowers"
                 className="w-full h-[300px] md:h-[460px] object-cover"
               />
