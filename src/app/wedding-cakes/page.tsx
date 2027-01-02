@@ -87,7 +87,7 @@ export default function WeddingCakesPage() {
           <div className="rounded-[2rem] overflow-hidden border border-[#f6e4e4] bg-[#fdf0f1]">
             <img
               src="/cakes/hero-cake-1.jpg"
-              alt="An elegant pink wedding cake with fresh berries"
+              alt="A white textured celebration cake with gold lettering and sugar roses"
               className="w-full h-[300px] md:h-[420px] object-cover"
             />
           </div>

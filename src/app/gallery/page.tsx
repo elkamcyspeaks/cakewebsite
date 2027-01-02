@@ -13,21 +13,19 @@ import {
 } from "@/lib/ui";
 
 const galleryItems = [
-  { id: 1, label: "Dreamy Pastel", category: "Celebration", image: "/cakes/hero-cake-1.jpg" },
-  { id: 2, label: "Vintage Berry", category: "Celebration", image: "/cakes/hero-cake-2.jpg" },
-  { id: 3, label: "Golden Noir", category: "Celebration", image: "/cakes/hero-cake-3.jpg" },
-  { id: 4, label: "Wedding Elegance", category: "Wedding", image: "/cakes/hero-cake-1.jpg" },
-  { id: 5, label: "Butterfly Cascade", category: "Celebration", image: "/cakes/hero-cake-3.jpg" },
-  { id: 6, label: "Rainbow Pop", category: "Birthday", image: "/cakes/hero-cake-2.jpg" },
-  { id: 7, label: "Red Velvet Cloud", category: "Celebration", image: "/cakes/hero-cake-2.jpg" },
-  { id: 8, label: "Vintage Bow Heart", category: "Anniversary", image: "/cakes/hero-cake-1.jpg" },
-  { id: 9, label: "Cupcake Box", category: "Cupcakes", image: "/cakes/hero-cake-3.jpg" },
-  { id: 10, label: "Birthday Sparkle", category: "Birthday", image: "/cakes/hero-cake-1.jpg" },
-  { id: 11, label: "Floral Tier", category: "Wedding", image: "/cakes/hero-cake-2.jpg" },
-  { id: 12, label: "Chocolate Drip", category: "Celebration", image: "/cakes/hero-cake-3.jpg" },
+  { id: 1, label: "White Textured Tier", category: "Wedding", image: "/cakes/wedding-elegance.jpg" },
+  { id: 2, label: "Nikkah Celebration Cake", category: "Wedding", image: "/cakes/golden-noir.jpg" },
+  { id: 3, label: "Pastel Floral Birthday", category: "Birthday", image: "/cakes/dreamy-pastel.jpg" },
+  { id: 4, label: "Pink Satin Drape", category: "Celebration", image: "/cakes/customize-buttercream.jpg" },
+  { id: 5, label: "Cloud and Truck First Birthday", category: "Birthday", image: "/cakes/rainbow-pop.jpg" },
+  { id: 6, label: "White Floral Tower", category: "Wedding", image: "/cakes/cupcake-box.jpg" },
+  { id: 7, label: "Floral Happy Birthday", category: "Birthday", image: "/cakes/butterfly-cascade.jpg" },
+  { id: 8, label: "Magenta Bloom Cake", category: "Celebration", image: "/cakes/red-velvet.jpg" },
+  { id: 9, label: "Burgundy Bow Birthday", category: "Birthday", image: "/cakes/random-mix.jpg" },
+  { id: 10, label: "Green Garden Two Tier", category: "Wedding", image: "/cakes/vintage-berry.jpg" },
 ];
 
-const categories = ["All", "Celebration", "Wedding", "Birthday", "Cupcakes", "Anniversary"];
+const categories = ["All", "Celebration", "Wedding", "Birthday"];
 
 export default function GalleryPage() {
   const [filter, setFilter] = useState("All");

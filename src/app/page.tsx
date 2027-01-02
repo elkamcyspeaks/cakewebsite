@@ -8,15 +8,15 @@ const featured = products.slice(0, 4);
 const heroSlides = [
   {
     src: "/cakes/hero-cake-1.jpg",
-    alt: "An elegant pink celebration cake with fresh berries",
+    alt: "A white textured celebration cake with gold lettering and sugar roses",
   },
   {
     src: "/cakes/hero-cake-2.jpg",
-    alt: "A soft pink buttercream cake topped with rose petals",
+    alt: "A pastel celebration cake covered with pink, purple and peach flowers",
   },
   {
     src: "/cakes/hero-cake-3.jpg",
-    alt: "A tall celebration cake with strawberries and pink flowers",
+    alt: "A pink satin drape cake with orange flowers on a dark background",
   },
 ];
 
