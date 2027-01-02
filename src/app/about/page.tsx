@@ -51,6 +51,7 @@ export default function AboutPage() {
         eyebrow="Our Story"
         title="About Us"
         subtitle={`Meet ${site.founder}, the cake artist behind ${site.name}.`}
+        image="/cakes/hero-cake-2.jpg"
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24 space-y-16 md:space-y-24">

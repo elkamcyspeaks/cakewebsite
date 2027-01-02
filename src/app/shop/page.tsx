@@ -2,6 +2,7 @@
 
 import { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import PageHeader from "@/components/PageHeader";
 import ProductCard from "@/components/ProductCard";
 import { products, categories, occasions } from "@/lib/products";
 
@@ -57,29 +58,12 @@ function ShopContent() {
   return (
     <div className="bg-white">
       {/* Page header */}
-      <section
-        className="py-14 md:py-20"
-        style={{
-          background:
-            "linear-gradient(90deg, #fdf3f0 0%, #fbe7e8 55%, #f7dadb 100%)",
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span
-            className="text-xs font-semibold tracking-[0.2em] uppercase"
-            style={{ color: ACCENT }}
-          >
-            Our Cakes
-          </span>
-          <h1 className="font-serif text-4xl md:text-5xl font-black text-brown leading-tight mt-3">
-            Shop All Cakes
-          </h1>
-          <p className="text-brown-light mt-3 max-w-lg mx-auto">
-            Handcrafted with love and the finest ingredients. Filter by
-            category or occasion, then pick a cake and make it yours.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Our Cakes"
+        title="Shop All Cakes"
+        subtitle="Handcrafted with love and the finest ingredients. Filter by category or occasion, then pick a cake and make it yours."
+        image="/cakes/hero-cake-2.jpg"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         {/* Filters */}
