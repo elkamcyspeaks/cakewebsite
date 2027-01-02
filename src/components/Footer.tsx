@@ -264,7 +264,7 @@ export default function Footer() {
               href="https://emmanuelkm.netlify.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-2 transition-opacity hover:opacity-80"
+              className="transition-opacity hover:opacity-80"
             >
               El Kamcy
             </a>

@@ -101,12 +101,17 @@ export default function AboutPage() {
             </p>
 
             <div className="mt-8 flex items-center gap-4">
-              <img
-                src="/cakes/tolu.jpg"
-                alt={`${site.founder}, founder of ${site.name}`}
-                className="h-14 w-14 shrink-0 rounded-full object-cover border-2"
-                style={{ borderColor: CARD_BORDER }}
-              />
+              <span
+                aria-hidden
+                className="h-14 w-14 shrink-0 rounded-full flex items-center justify-center font-serif text-xl font-bold border-2"
+                style={{
+                  backgroundColor: "#fdf0f1",
+                  borderColor: CARD_BORDER,
+                  color: ACCENT,
+                }}
+              >
+                T
+              </span>
               <span>
                 <span
                   className="block font-semibold"
@@ -134,12 +139,12 @@ export default function AboutPage() {
               />
             </div>
             <div
-              className="rounded-[1.75rem] overflow-hidden border mt-10 md:mt-16"
+              className="rounded-[1.75rem] overflow-hidden border"
               style={{ borderColor: CARD_BORDER }}
             >
               <img
                 src="/cakes/hero-cake-3.jpg"
-                alt="A pink satin drape cake with orange flowers on a dark background"
+                alt="A yellow two-tier cake with colourful sugar flowers"
                 className="w-full h-[300px] md:h-[460px] object-cover"
               />
             </div>

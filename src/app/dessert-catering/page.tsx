@@ -129,7 +129,7 @@ export default function DessertCateringPage() {
           <div className="order-1 md:order-2 rounded-[2rem] overflow-hidden border border-[#f6e4e4] bg-[#fdf0f1]">
             <img
               src="/cakes/hero-cake-3.jpg"
-              alt="A tall celebration cake with strawberries and pink flowers"
+              alt="A yellow two-tier cake with colourful sugar flowers"
               className="w-full h-[300px] md:h-[420px] object-cover"
             />
           </div>

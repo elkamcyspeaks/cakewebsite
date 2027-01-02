@@ -23,6 +23,12 @@ const galleryItems = [
   { id: 8, label: "Magenta Bloom Cake", category: "Celebration", image: "/cakes/red-velvet.jpg" },
   { id: 9, label: "Burgundy Bow Birthday", category: "Birthday", image: "/cakes/random-mix.jpg" },
   { id: 10, label: "Green Garden Two Tier", category: "Wedding", image: "/cakes/vintage-berry.jpg" },
+  { id: 11, label: "Red Rose Gold Birthday", category: "Birthday", image: "/cakes/red-rose-gold.jpg" },
+  { id: 12, label: "Pink Orchid Birthday", category: "Birthday", image: "/cakes/pink-orchid.jpg" },
+  { id: 13, label: "White Pearl Floral Cascade", category: "Wedding", image: "/cakes/white-pearl-cascade.jpg" },
+  { id: 14, label: "Yellow Two-Tier Celebration", category: "Celebration", image: "/cakes/yellow-two-tier.jpg" },
+  { id: 15, label: "Gold and Black Graduation", category: "Celebration", image: "/cakes/graduation-gold.jpg" },
+  { id: 16, label: "Pink Graduation Cake", category: "Celebration", image: "/cakes/pink-graduation.jpg" },
 ];
 
 const categories = ["All", "Celebration", "Wedding", "Birthday"];
